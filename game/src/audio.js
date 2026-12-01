@@ -10,7 +10,11 @@ export function createAudio() {
     if (context === null) {
       const AudioContext = window.AudioContext ?? window.webkitAudioContext;
       if (!AudioContext) return null;
-      context = new AudioContext();
+      try {
+        context = new AudioContext();
+      } catch {
+        return null;
+      }
     }
     if (context.state === 'suspended') void context.resume();
     return context;
